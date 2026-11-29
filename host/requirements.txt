@@ -1,0 +1,17 @@
+# ---------------------------------------------------------------------------
+# Host-side (PC) runtime dependencies.
+#
+#   python -m pip install -r requirements.txt
+#
+# Windows only: the force-feedback path uses vgamepad, which talks to the
+# ViGEmBus kernel driver.  Install it once:
+#   https://github.com/nefarius/ViGEmBus/releases
+# ---------------------------------------------------------------------------
+vgamepad>=0.1.0          # Xbox 360 virtual gamepad (needs ViGEmBus)
+pyserial>=3.5            # UART link to the ESP32
+keyboard>=0.13.5         # keyboard fallback mode (--no-serial)
+matplotlib>=3.5          # steering spline / force curve canvases
+numpy>=1.21              # spline maths
+
+# Optional, only for building the single-file .exe:
+#   pyinstaller>=5.0

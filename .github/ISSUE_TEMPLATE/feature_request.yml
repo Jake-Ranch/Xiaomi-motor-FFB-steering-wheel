@@ -1,0 +1,59 @@
+name: Feature request
+description: Suggest a feature, a tuning preset, a translation or a documentation improvement.
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Two constraints shape most decisions here, so please address them up front:
+
+        1. **Firmware memory.** The ESP32-WROOM has ~100 KB of free heap at boot and the current
+           start-up path already consumes most of it (see `docs/architecture.md#the-memory-budget`).
+           Firmware features usually need to be paid for by moving work to the PC.
+        2. **Protocol compatibility.** Changing the telemetry frame means bumping
+           `uart_link.FRAME_API` and updating every parser.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that the project does not let you do today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How you imagine it working — UI, protocol frame, config key, docs change.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: firmware (must justify its memory cost)
+        - label: host app
+        - label: hardware / wiring
+        - label: docs
+        - label: translation
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: Are you able to work on it?
+      options:
+        - "Yes, and I can test on hardware"
+        - "Yes, but I cannot test on hardware"
+        - "No, just suggesting"
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds you tried, or features in other FFB projects that do this well.

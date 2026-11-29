@@ -1,0 +1,24 @@
+# Normalise line endings for cross-platform contributors, but keep Windows
+# scripts and generated configs byte-stable.
+* text=auto eol=lf
+
+*.py     text eol=lf
+*.md     text eol=lf
+*.json   text eol=lf
+*.yml    text eol=lf
+*.yaml   text eol=lf
+*.cff    text eol=lf
+*.svg    text eol=lf
+
+# cmd.exe wants CRLF and ASCII only
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+
+# The host config is read with utf-8-sig and is edited by humans on Windows
+btn_map.txt  text eol=crlf
+
+# Binary assets
+*.png    binary
+*.ico    binary
+*.jpg    binary
+*.pdf    binary

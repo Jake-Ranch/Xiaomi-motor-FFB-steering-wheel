@@ -1,0 +1,121 @@
+# ============================================================
+#  小米关节电机 力反馈方向盘 → Xbox 360 虚拟手柄 配置文件
+#  程序从它自己所在目录读这个文件；改完存盘即热重载，不用重启
+#  本文件同时存放：串口/转向配置、按键映射、踏板标定、小米电机参数
+#
+#  NOTE: the values below are one machine's examples. Ports, pedal
+#  calibration and feel parameters must be redone for your build —
+#  run the pedal wizard in the GUI instead of copying these numbers.
+# ============================================================
+
+# ---- 一、串口 ----
+# port = AUTO  ->  每次启动/重连都自动扫描【名字里含 CH340 的口】；
+# 也可以写死，例如 port = COM5（写死时如果那个口不在了，会按下面 auto_port 兜底）
+port = COM5
+baudrate = 115200
+auto_port = 1
+
+# ---- 二、转向（PC 端本地）----
+zero_angle_range = 0
+angle_max = 45
+angle_sensitivity = 1
+angle_invert = 0
+
+# ---- 三、踏板（foot_min/foot_max 是旧键，已废弃：现在归一化在 PC 端用文件尾的 PEDAL_* 标定值算）----
+foot_min = 0
+foot_max = 1
+
+# ---- 四、震动回传（PC 端本地）----
+vib_send_interval = 0.01
+vib_intensity = 1
+shoulder_threshold = 0.1
+
+# ---- 五、轴映射 ----
+angle = LEFT_JOYSTICK_X
+oil = RIGHT_SHOULDER
+brake = LEFT_SHOULDER
+
+# ============================================================
+#  六、按键映射：16 个实体键 → Xbox 键
+# ------------------------------------------------------------
+# 左边（键）= ESP32 端 pinconfig.py 里 pcf_dict 的名字
+# 右边（值）只能是这 14 个之一：
+#     A  B  X  Y  START  BACK
+#     LEFT_THUMB  RIGHT_THUMB  LEFT_SHOULDER  RIGHT_SHOULDER
+#     DPAD_UP  DPAD_DOWN  DPAD_LEFT  DPAD_RIGHT
+#     NONE（= 不映射）
+# Xbox 只有 14 个键而我们实体键有 16 个，所以有 2 组是重复映射的。
+#
+# 当前映射表：
+#   右区: RY=Y(右黄)  RW=X(右白)  RB=B(右黑)  RR=A(右红)
+#         RTOP=START  RTUP=DPAD_UP  RTDO=DPAD_DOWN  RTUPOUT=DPAD_RIGHT
+#   左区: LY=LEFT_THUMB(左黄)  LW=RIGHT_THUMB(左白)
+#         LB=LEFT_SHOULDER(左黑)  LR=RIGHT_SHOULDER(左红)  LTOP=BACK
+#         LTUP=DPAD_UP  LTDO=DPAD_DOWN  LTUPOUT=DPAD_LEFT
+# 想改就改下面 16 行等号右边的名字，存盘即热重载。
+# ============================================================
+RY = X
+RW = Y
+RB = A
+RR = B
+RTOP = START
+RTUP = DPAD_RIGHT
+RTDO = DPAD_DOWN
+RTUPOUT = RIGHT_THUMB
+LY = LEFT_THUMB
+LW = RIGHT_THUMB
+LB = LEFT_SHOULDER
+LR = RIGHT_SHOULDER
+LTOP = BACK
+LTUP = DPAD_UP
+LTDO = DPAD_LEFT
+LTUPOUT = LEFT_THUMB
+
+# ============================================================
+#  七、小米电机手感参数（在线调参，下发并固化到 ESP32 的 wheel_cfg.txt）
+# ------------------------------------------------------------
+#  这些名字和 ESP32 端 main.py 的 <CFG> 白名单一一对应。
+#  ⚠️ 默认【全部注释掉】：一项都不下发，ESP32 继续用 pinconfig.py / wheel_cfg.txt 的设置。
+#     这是故意的：免得一开 PC 程序就把你 pinconfig.py 调好的手感覆盖掉。
+#  想在线调：把要改的那几行前面的 # 去掉，存盘 —— 立刻热重载并下发。
+#  调满意了不用抄回 pinconfig.py —— 下发后 ESP32 已固化到 wheel_cfg.txt，重启也不丢。
+# ============================================================
+#K_SPRING = 0.2             # 弹簧刚度 A/度 ← 改力量主要调这个
+#K_DAMPER = 0.0022          # 阻尼 A/(度/秒)
+#K_INT = 0                  # 积分（抵消恒定负载，0=关）
+#INT_LIMIT = 200            # 积分累积上限
+#DEAD_ZONE_DEG = 1.0        # 死区（度）
+#MAX_CURRENT = 5.0          # 力矩电流上限 A ← 加大力量必须同时加这个
+#EMA_ALPHA = 0.5            # 电流低通 0.05~1.0（越小越稳但越"肉"）
+#FRICTION_COMP = 0          # 静摩擦补偿 A（默认关）
+#MAX_WHEEL_SPEED_DPS = 600  # 超速保护阈值（度/秒）
+#SPEED_DAMP_GAIN = 0.01     # 超速阻尼增益 A/(度/秒)
+#DIR_SIGN = 1               # 电机推力方向 +1/-1
+#VIB_GAIN = 1.5             # 震动强度 A（收到 <V,1,0> 时叠 1.5A）
+#VIB_MAX = 2.0              # 震动电流上限 A
+#TARGET_ANGLE_DEG = 0       # 也可以走 CFG 通道设置，效果一样
+#target_angle = 0
+
+# ---- 由 GUI 滑条写入的实时参数（生效中；想回到上面注释里的默认值就把这行注释掉）----
+K_SPRING = 0.0802326
+
+# ============================================================
+#  八、踏板标定（PC 端本地；🎯踏板标定向导写这里，每次启动自动读取）
+#  ⚠️ 下面这些数只是原车的示例，换踏板必须重跑向导，别照抄
+# ------------------------------------------------------------
+#  归一化公式（带 10% 噪声阈值）：
+#     raw ≤ MIN×1.1 → 0（MIN=13910 时 15301 以下都是 0，噪声不冒假刹车）
+#     raw ≥ MAX×0.9 → 1（MAX=46801 时 42121 以上就是满油门，噪声不吃满油门）
+#     中间线性；反向踏板向导会在这里写 PEDAL_*_INVERT = 1
+# ============================================================
+PEDAL_OIL_MIN_RAW = 13470
+PEDAL_OIL_MAX_RAW = 47932
+PEDAL_BRAKE_MIN_RAW = 14217
+PEDAL_BRAKE_MAX_RAW = 45576
+
+# ---- 踏板方向（向导自动写；反了就改成 1）----
+PEDAL_BRAKE_INVERT = 0
+PEDAL_OIL_INVERT = 0
+
+# ---- 由 GUI 滑条写入的电机参数（会通过 <CFG,...> 下发给 ESP32 并固化）----
+K_DAMPER = 0.00232558

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/Jake-Ranch/Xiaomi-motor-FFB-steering-wheel/tree/main/docs
+    about: Architecture, firmware, host app, protocol, calibration, tuning and troubleshooting.
+  - name: Troubleshooting checklist
+    url: https://github.com/Jake-Ranch/Xiaomi-motor-FFB-steering-wheel/blob/main/docs/troubleshooting.md
+    about: Work down the stack before opening an issue — most problems are the first three checks.
+  - name: Report a security issue
+    url: https://github.com/Jake-Ranch/Xiaomi-motor-FFB-steering-wheel/blob/main/SECURITY.md
+    about: Please report privately, never in a public issue.

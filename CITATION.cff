@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this project in academic work or derivative builds, please cite it as below."
+title: "Xiaomi FFB Wheel: a DIY force-feedback steering wheel driven by a CAN joint motor"
+abstract: >-
+  Firmware (ESP32-WROOM, MicroPython) and a Windows host application that turn a Xiaomi/CyberGear-class
+  CAN robot joint motor into a force-feedback steering wheel. The motor runs in direct current (torque)
+  mode under a spring + damper loop for self-centring, while angle, pedal and 16 button states stream to
+  a PC that presents an Xbox 360 virtual gamepad and routes game rumble back to the motor.
+type: software
+license: MIT
+license-url: "https://github.com/Jake-Ranch/Xiaomi-motor-FFB-steering-wheel/blob/main/LICENSE"
+repository-code: "https://github.com/Jake-Ranch/Xiaomi-motor-FFB-steering-wheel"
+url: "https://github.com/Jake-Ranch/Xiaomi-motor-FFB-steering-wheel"
+version: "1.3.0"
+date-released: "2026-11-29"
+keywords:
+  - force-feedback
+  - steering-wheel
+  - sim-racing
+  - esp32
+  - micropython
+  - can-bus
+  - cybergear
+  - diy
+authors:
+  - alias: "Jake-Ranch"
+    # Replace with the handle you want cited. No personal data is stored in this file on purpose.
+references:
+  - type: software
+    title: "MicroPython"
+    url: "https://micropython.org"
+  - type: software
+    title: "ViGEmBus"
+    authors:
+      - name: "Nefarius Software Solutions e.U."
+    url: "https://github.com/nefarius/ViGEmBus"
+  - type: software
+    title: "vgamepad"
+    url: "https://github.com/yannbouteiller/vgamepad"

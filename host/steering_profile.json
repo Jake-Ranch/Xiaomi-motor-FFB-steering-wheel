@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "target": "xiaomi_joint_motor",
+  "angle_max": 110.0,
+  "params": {
+    "zero_angle_range": 0.0,
+    "angle_max": 110.0,
+    "angle_sensitivity": 1.0,
+    "angle_invert": 0.0,
+    "foot_min": 0.0,
+    "foot_max": 1.0,
+    "shoulder_threshold": 0.1,
+    "vib_send_interval": 0.01,
+    "vib_intensity": 1.0,
+    "K_SPRING": 0.2,
+    "K_DAMPER": 0.001,
+    "K_INT": 0.0,
+    "INT_LIMIT": 200.0,
+    "MAX_CURRENT": 3.0,
+    "DEAD_ZONE_DEG": 1.0,
+    "EMA_ALPHA": 0.5,
+    "FRICTION_COMP": 0.0,
+    "MAX_WHEEL_SPEED_DPS": 600.0,
+    "SPEED_DAMP_GAIN": 0.01,
+    "DIR_SIGN": 1.0,
+    "VIB_FORCE": 1.2,
+    "VIB_THRESHOLD": 0.05,
+    "VIB_SIGN": 1.0,
+    "VIB_GAIN": 1.5,
+    "VIB_MAX": 2.0,
+    "TARGET_ANGLE_DEG": 0.0
+  },
+  "spline_points": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      27.5,
+      0.45
+    ],
+    [
+      55.0,
+      0.7
+    ],
+    [
+      82.5,
+      0.88
+    ],
+    [
+      110.0,
+      1.0
+    ]
+  ]
+}
