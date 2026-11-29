@@ -422,7 +422,8 @@ Security issues: [`SECURITY.md`](SECURITY.md).
 
 ## Licensing
 
-This repository is **tri-licensed** so that each kind of work gets an appropriate licence:
+This repository is **tri-licensed** so that each kind of work gets an appropriate licence — see
+[`LICENSING.md`](LICENSING.md) for the full explanation and the compliance obligations of each:
 
 | Path | Content | Licence |
 |---|---|---|
