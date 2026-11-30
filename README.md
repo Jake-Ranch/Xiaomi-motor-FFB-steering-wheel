@@ -36,12 +36,23 @@
 > your own motor, gearing and rim. UI strings and firmware logs are currently **Chinese only**
 > (see [Limitations](#limitations--roadmap); English localisation is a great first PR).
 
+<div align="center">
+  <img src="docs/images/build-front.jpg"
+       alt="The reference build: a printed rim with a CNC-cut button plate, paddles, and the CAN joint motor mounted behind it"
+       width="88%">
+  <br>
+  <sub><b>The reference build.</b> CNC-cut button plate with eight metal buttons and two encoders,
+  3D-printed grips, paddles behind the rim, motor on a machined mount.
+  <em>Photo: the author, CC BY 4.0.</em></sub>
+</div>
+
 <details>
 <summary><b>Table of contents</b></summary>
 
 - [Why this exists](#why-this-exists)
 - [What you get](#what-you-get)
 - [How it works](#how-it-works)
+- [The reference build](#the-reference-build)
 - [Hardware you need](#hardware-you-need)
 - [Pin map](#pin-map)
 - [Quick start](#quick-start)
@@ -145,6 +156,36 @@ about **100 KB of free heap on a clean boot** — and this firmware's start-up p
 for roughly 56 KB of it, with a single module compile peaking at up to 80 KB. See
 [`docs/architecture.md`](docs/architecture.md#the-memory-budget) for the measured budget and the
 rules that follow from it.
+
+## The reference build
+
+<p align="center">
+  <img src="docs/images/build-motor.jpg"
+       alt="Joint motor on a machined aluminium cradle with a hand-crimped loom into JST connectors"
+       width="70%">
+  <br>
+  <sub>The motor side: machined aluminium cradle, brass standoffs carrying the button plate, and a
+  hand-crimped loom into JST connectors. <em>Photo: the author, CC BY 4.0.</em></sub>
+</p>
+
+There is no belt, no gearbox and no separate driver between the rim and the motor — that is the
+whole point of using a joint motor. The reference build consists of:
+
+| Layer | What it is | Notes |
+|---|---|---|
+| Rim | 3D-printed grips on a CNC-cut button plate | Eight metal push-buttons, rotary encoders, paddles behind the rim |
+| Buttons | 16 logical buttons | Scanned through a PCF8575 I²C expander, named in `pinconfig.pcf_dict` |
+| Mount | Machined aluminium cradle | Holds the motor and bolts to the rig; brass standoffs carry the plate |
+| Drive | Joint motor, direct | The motor shaft *is* the wheel axis |
+| Loom | Hand-crimped, JST-terminated | Buttons, pedals and the USB-TTL link; a braided sleeve keeps it tidy |
+| Pedals | Two analogue pedals | Visible below the wheel, wired to GPIO34/35 |
+
+Because the rim is direct-driven, the motor feels every knock you give the wheel — read
+[Safety](#safety) before letting anyone else drive it, and keep `MOTOR_CURRENT_LIMIT` at or above
+`MAX_CURRENT`.
+
+There is no published CAD yet. When the enclosure is finalised it will be added under the hardware
+licence (see [`LICENSING.md`](LICENSING.md)).
 
 ## Hardware you need
 
